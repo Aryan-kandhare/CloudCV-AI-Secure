@@ -1,0 +1,17 @@
+function App() {
+  return (
+    <div style={{ textAlign: "center", padding: "50px" }}>
+      <h1>☁️ CloudCV AI Secure</h1>
+      <h2>AI-Powered Resume Intelligence Platform</h2>
+
+      <p>
+        Upload resumes, analyze skills, generate scores, and secure candidate
+        data using AWS cloud services.
+      </p>
+
+      <button>Upload Resume</button>
+    </div>
+  );
+}
+
+export default App ;
