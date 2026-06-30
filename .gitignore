@@ -1,0 +1,23 @@
+# Node Modules
+backend/node_modules/
+cloudcv-react/node_modules/
+
+# Environment Variables
+backend/.env
+cloudcv-react/.env
+
+# Uploaded Files
+backend/uploads/
+
+# Logs
+*.log
+
+# OS Files
+.DS_Store
+Thumbs.db
+
+# VS Code
+.vscode/
+
+# Build Files
+cloudcv-react/dist/
