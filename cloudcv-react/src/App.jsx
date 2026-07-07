@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import axios from "axios";
+import ResumeAnalysis from "./ResumeAnalysis";
 
 function App() {
   const [name, setName] = useState("");
@@ -136,6 +137,7 @@ const startEditing = (candidate) => {
   };
 
   return (
+
     <div
       style={{
         minHeight: "100vh",
@@ -162,35 +164,43 @@ const startEditing = (candidate) => {
         }}
       >
         <h1
-          style={{
-            textAlign: "center",
-            fontSize: "3rem",
-            marginBottom: "10px",
-          }}
-        >
-          ☁️ CloudCV AI Secure
-        </h1>
+  style={{
+    textAlign: "center",
+    fontSize: "3.4rem",
+    fontWeight: "800",
+    letterSpacing: "1px",
+    marginBottom: "20px",
+    color: "#ffffff",
+    textShadow: "0 0 20px rgba(59,130,246,0.6)",
+  }}
+>
+  ☁️ CloudCV AI Secure
+</h1>
 
         <h2
-          style={{
-            textAlign: "center",
-            color: "#93c5fd",
-            marginBottom: "20px",
-          }}
-        >
-          AI-Powered Resume Intelligence Platform
-        </h2>
-
-        <p
-          style={{
-            textAlign: "center",
-            color: "#cbd5e1",
-            marginBottom: "35px",
-          }}
-        >
-          Upload resumes, analyze skills, generate scores and securely manage
-          candidate data using cloud technologies.
-        </p>
+  style={{
+    textAlign: "center",
+    color: "#60a5fa",
+    fontWeight: "600",
+    letterSpacing: "0.5px",
+    marginBottom: "20px",
+  }}
+>
+  AI-Powered Resume Intelligence Platform
+</h2>
+       <p
+  style={{
+    textAlign: "center",
+    color: "#cbd5e1",
+    lineHeight: "28px",
+    fontSize: "17px",
+    marginBottom: "35px",
+  }}
+>
+  Upload resumes, detect technical skills, calculate AI resume scores,
+  generate intelligent recommendations, and securely manage candidates
+  using Cloud Computing technologies.
+</p>
 
         <form
           onSubmit={handleSubmit}
@@ -301,7 +311,10 @@ const startEditing = (candidate) => {
   </div>
 )}
 
-        <h2 style={{ marginTop: "30px" }}>Candidates</h2>
+ 
+<ResumeAnalysis />
+
+ <h2 style={{ marginTop: "30px" }}>Candidates</h2>
 
         <input
   type="text"

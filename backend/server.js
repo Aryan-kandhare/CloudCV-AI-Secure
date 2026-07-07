@@ -1,9 +1,16 @@
-console.log("SERVER FILE LOADED");
+ console.log("SERVER FILE LOADED");
+
+  require("dotenv").config();
 
 const express = require("express");
 const cors = require("cors");
 const mysql = require("mysql2");
 const multer = require("multer");
+
+const fs = require("fs");
+const pdfParse = require("pdf-parse");
+const mammoth = require("mammoth");
+const path = require("path");
 
 const app = express();
 
@@ -31,10 +38,10 @@ const upload = multer({ storage });
 // MySQL Connection
 // ==========================
 const db = mysql.createConnection({
-  host: "localhost",
-  user: "root",
-  password: "Aryan@2025",
-  database: "cloudcv",
+  host: process.env.DB_HOST,
+  user: process.env.DB_USER,
+  password: process.env.DB_PASSWORD,
+  database: process.env.DB_NAME,
 });
 
 db.connect((err) => {
@@ -177,6 +184,104 @@ app.delete("/candidate/:id", (req, res) => {
   });
 });
 
+app.get("/analyze/:id", (req, res) => {
+  const id = req.params.id;
+
+  db.query(
+    "SELECT * FROM candidates WHERE id = ?",
+    [id],
+    (err, results) => {
+      if (err) {
+        return res.status(500).json({
+          message: "Database Error",
+        });
+      }
+
+      if (results.length === 0) {
+        return res.status(404).json({
+          message: "Candidate Not Found",
+        });
+      }
+
+const candidate = results[0];
+
+const resumePath = path.join(__dirname, "uploads", candidate.resume);
+
+if (candidate.resume.endsWith(".docx")) {
+  mammoth
+    .extractRawText({ path: resumePath })
+    .then((result) => {
+  const resumeText = result.value;
+
+  const skills = [
+    "AWS",
+    "Linux",
+    "React",
+    "Node",
+    "Express",
+    "JavaScript",
+    "HTML",
+    "CSS",
+    "MySQL",
+    "Git",
+    "Docker",
+    "Kubernetes",
+    "Python",
+    "Java",
+    "C++"
+  ];
+
+  const skillsFound = [];
+
+  skills.forEach((skill) => {
+    if (resumeText.toLowerCase().includes(skill.toLowerCase())) {
+      skillsFound.push(skill);
+    }
+  });
+
+  const score = Math.round((skillsFound.length / skills.length) * 100);
+
+const missingSkills = skills.filter(
+  (skill) => !skillsFound.includes(skill)
+);
+
+let recommendation = "";
+
+if (score >= 90) {
+  recommendation =
+    "Excellent resume! Your technical profile is very strong.";
+} else if (score >= 70) {
+  recommendation =
+    "Good resume. Add a few more relevant technical skills to make it even stronger.";
+} else if (score >= 50) {
+  recommendation =
+    "Average resume. Consider learning more cloud and web technologies.";
+} else {
+  recommendation =
+    "Your resume needs improvement. Focus on learning more technical skills and adding projects.";
+}
+
+res.json({
+  message: "THIS IS THE NEW AI VERSION 🔥",
+  score,
+  skillsFound,
+  missingSkills,
+  recommendation,
+});
+
+})
+
+    .catch((err) => {
+      console.log(err);
+
+      res.status(500).json({
+        message: "Error reading DOCX",
+      });
+    });
+}
+    }
+  );
+});
 // ==========================
 // Start Server
 // ==========================

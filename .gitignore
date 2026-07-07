@@ -1,4 +1,7 @@
 # Node Modules
+node_modules/
+.env
+
 backend/node_modules/
 cloudcv-react/node_modules/
 
