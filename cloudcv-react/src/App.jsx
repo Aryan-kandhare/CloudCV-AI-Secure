@@ -23,9 +23,8 @@ const [editSkills, setEditSkills] = useState("");
 
   try {
     const response = await axios.delete(
-      `http://localhost:5000/candidate/${id}`
-    );
-
+  `/api/candidate/${id}`
+);
     alert(response.data.message);
 
     fetchCandidates();
@@ -48,9 +47,9 @@ const startEditing = (candidate) => {
 
   const fetchCandidates = async () => {
     try {
-      const response = await axios.get(
-        "http://localhost:5000/candidates"
-      );
+      const response =await axios.get(
+  "/api/candidates"
+);
 
       setCandidates(response.data);
     } catch (error) {
@@ -78,7 +77,7 @@ const startEditing = (candidate) => {
 
     try {
       const response = await axios.post(
-        "http://localhost:5000/upload",
+  "/api/upload",
         formData,
         {
           headers: {
@@ -107,7 +106,7 @@ const startEditing = (candidate) => {
   const updateCandidate = async () => {
   try {
     const response = await axios.put(
-      `http://localhost:5000/candidate/${editingId}`,
+  `/api/candidate/${editingId}`,
       {
         name: editName,
         email: editEmail,
@@ -375,7 +374,7 @@ const startEditing = (candidate) => {
       {candidate.resume}
       <br />
       <a
-        href={`http://localhost:5000/uploads/${candidate.resume}`}
+       href={`/api/uploads/${candidate.resume}`}
         target="_blank"
         rel="noopener noreferrer"
         style={{
