@@ -11,7 +11,7 @@ The project is deployed on **Amazon Web Services (AWS EC2)** using **Nginx** as 
 
 **Project URL:**
 
-http://13.206.81.212
+http://65.0.126.225
 
 
 ## ✨ Features
